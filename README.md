@@ -8,8 +8,9 @@ LumaGraph allows Computer Vision Engineers to visualize, process, and compare hi
 
 *   **Analysis Workspace:** Single image analysis with real-time histograms, statistics (Mean, Std Dev, Entropy), and pixel inspection.
 *   **Comparison Engine:** Compare two images side-by-side or using overlay modes, with automatic calculation of SSIM, PSNR, and MSE metrics.
-*   **Pipeline Editor:** Visual node-based editor for creating complex image processing workflows.
+*   **Pipeline Editor:** Visual node-based editor for creating complex image processing workflows. Supports topological execution and cancellation.
 *   **Batch Processing:** Apply processing pipelines to large sets of images efficiently.
+*   **Keyboard Shortcuts:** Comprehensive shortcut system for efficient navigation and tool selection.
 *   **Plugin System:** Extensible Python-based architecture. Includes standard library plugins:
     *   Brightness/Contrast/Exposure/Saturation/Temperature
     *   Shadows/Highlights, Denoise, Sharpen, Unsharp Mask
@@ -37,7 +38,7 @@ LumaGraph allows Computer Vision Engineers to visualize, process, and compare hi
 *   **@xyflow/react** (Node Editor)
 
 **Backend (Core Logic):**
-*   **Python 3.11**
+*   **Python 3.10+**
 *   **FastAPI** (Async API)
 *   **OpenCV** + **NumPy** + **Scikit-Image**
 *   **Scikit-Learn** + **Tifffile** + **Python-Magic**
@@ -50,7 +51,7 @@ LumaGraph allows Computer Vision Engineers to visualize, process, and compare hi
 
 ### Prerequisites
 *   Node.js (pnpm required)
-*   Python 3.11+ (Poetry required)
+*   Python 3.10+ (Poetry required)
 *   Rust (for Desktop build)
 
 ### Development
@@ -86,7 +87,3 @@ Recent updates include hardening against:
 *   Path Traversal attacks (UUID-based storage).
 *   Insecure File Uploads (Magic number MIME type verification).
 *   CORS configuration for strict origin control.
-
-## ⚠️ Known Issues
-*   **Desktop Configuration:** The current `apps/desktop/src-tauri/tauri.conf.json` is configured to use `npm` instead of `pnpm`, which contradicts project standards.
-*   **Desktop Startup:** The `apps/desktop` directory is currently missing a `package.json`, which may prevent the documented `pnpm tauri dev` command from functioning unless dependencies are globally installed.
