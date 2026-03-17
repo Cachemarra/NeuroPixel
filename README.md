@@ -8,8 +8,10 @@ LumaGraph allows Computer Vision Engineers to visualize, process, and compare hi
 
 *   **Analysis Workspace:** Single image analysis with real-time histograms, statistics (Mean, Std Dev, Entropy), and pixel inspection.
 *   **Comparison Engine:** Compare two images side-by-side or using overlay modes, with automatic calculation of SSIM, PSNR, and MSE metrics.
-*   **Pipeline Editor:** Visual node-based editor for creating complex image processing workflows.
+*   **Pipeline Editor:** Visual node-based editor with topological execution, workflow cancellation, and improved error handling for creating complex image processing workflows.
 *   **Batch Processing:** Apply processing pipelines to large sets of images efficiently.
+*   **Configurable API:** Customizable base URL to seamlessly connect frontend with different backend environments.
+*   **Keyboard Shortcuts:** Dedicated modal and refined shortcut behavior to improve accessibility without input interference.
 *   **Plugin System:** Extensible Python-based architecture. Includes standard library plugins:
     *   Brightness/Contrast/Exposure/Saturation/Temperature
     *   Shadows/Highlights, Denoise, Sharpen, Unsharp Mask
@@ -86,7 +88,3 @@ Recent updates include hardening against:
 *   Path Traversal attacks (UUID-based storage).
 *   Insecure File Uploads (Magic number MIME type verification).
 *   CORS configuration for strict origin control.
-
-## ⚠️ Known Issues
-*   **Desktop Configuration:** The current `apps/desktop/src-tauri/tauri.conf.json` is configured to use `npm` instead of `pnpm`, which contradicts project standards.
-*   **Desktop Startup:** The `apps/desktop` directory is currently missing a `package.json`, which may prevent the documented `pnpm tauri dev` command from functioning unless dependencies are globally installed.
