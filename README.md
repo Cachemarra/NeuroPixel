@@ -8,8 +8,10 @@ LumaGraph allows Computer Vision Engineers to visualize, process, and compare hi
 
 *   **Analysis Workspace:** Single image analysis with real-time histograms, statistics (Mean, Std Dev, Entropy), and pixel inspection.
 *   **Comparison Engine:** Compare two images side-by-side or using overlay modes, with automatic calculation of SSIM, PSNR, and MSE metrics.
-*   **Pipeline Editor:** Visual node-based editor for creating complex image processing workflows.
+*   **Pipeline Editor:** Visual node-based editor for creating complex image processing workflows, featuring topological execution with workflow cancellation.
 *   **Batch Processing:** Apply processing pipelines to large sets of images efficiently.
+*   **Configurable API Base URL:** Easily switch between different backend environments.
+*   **Keyboard Shortcuts Modal:** View and manage application shortcuts.
 *   **Plugin System:** Extensible Python-based architecture. Includes standard library plugins:
     *   Brightness/Contrast/Exposure/Saturation/Temperature
     *   Shadows/Highlights, Denoise, Sharpen, Unsharp Mask
@@ -72,6 +74,7 @@ LumaGraph allows Computer Vision Engineers to visualize, process, and compare hi
 3.  **Desktop (Tauri):**
     ```bash
     cd apps/desktop
+    pnpm install
     pnpm tauri dev
     ```
 
@@ -88,5 +91,4 @@ Recent updates include hardening against:
 *   CORS configuration for strict origin control.
 
 ## ⚠️ Known Issues
-*   **Desktop Configuration:** The current `apps/desktop/src-tauri/tauri.conf.json` is configured to use `npm` instead of `pnpm`, which contradicts project standards.
-*   **Desktop Startup:** The `apps/desktop` directory is currently missing a `package.json`, which may prevent the documented `pnpm tauri dev` command from functioning unless dependencies are globally installed.
+*   **Console Logging:** There are leftover `print()` statements in production backend code (e.g., `apps/backend/app/api/images.py`, `apps/backend/app/plugins/manager.py`, `apps/backend/app/core/pipeline.py`), which should be replaced with proper logging.
