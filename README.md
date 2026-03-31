@@ -8,8 +8,9 @@ LumaGraph allows Computer Vision Engineers to visualize, process, and compare hi
 
 *   **Analysis Workspace:** Single image analysis with real-time histograms, statistics (Mean, Std Dev, Entropy), and pixel inspection.
 *   **Comparison Engine:** Compare two images side-by-side or using overlay modes, with automatic calculation of SSIM, PSNR, and MSE metrics.
-*   **Pipeline Editor:** Visual node-based editor for creating complex image processing workflows.
+*   **Pipeline Editor:** Visual node-based editor for creating complex image processing workflows, featuring topological execution order and workflow cancellation.
 *   **Batch Processing:** Apply processing pipelines to large sets of images efficiently.
+*   **Configurable API Base URL:** Allows connecting to different backend environments easily.
 *   **Plugin System:** Extensible Python-based architecture. Includes standard library plugins:
     *   Brightness/Contrast/Exposure/Saturation/Temperature
     *   Shadows/Highlights, Denoise, Sharpen, Unsharp Mask
@@ -88,5 +89,5 @@ Recent updates include hardening against:
 *   CORS configuration for strict origin control.
 
 ## ⚠️ Known Issues
-*   **Desktop Configuration:** The current `apps/desktop/src-tauri/tauri.conf.json` is configured to use `npm` instead of `pnpm`, which contradicts project standards.
-*   **Desktop Startup:** The `apps/desktop` directory is currently missing a `package.json`, which may prevent the documented `pnpm tauri dev` command from functioning unless dependencies are globally installed.
+*   **Leftover Print Statements:** The backend codebase (e.g., `apps/backend/app/api/images.py`, `apps/backend/app/core/pipeline.py`) currently contains leftover `print()` statements in production code.
+*   **Leftover Console Logs:** The frontend codebase (e.g., `apps/web-client/src/components/nodes/SaveBatchNode.tsx`, `apps/web-client/src/components/BatchProgressModal.tsx`) currently contains leftover `console.log()` statements.
