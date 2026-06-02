@@ -8,8 +8,10 @@ LumaGraph allows Computer Vision Engineers to visualize, process, and compare hi
 
 *   **Analysis Workspace:** Single image analysis with real-time histograms, statistics (Mean, Std Dev, Entropy), and pixel inspection.
 *   **Comparison Engine:** Compare two images side-by-side or using overlay modes, with automatic calculation of SSIM, PSNR, and MSE metrics.
-*   **Pipeline Editor:** Visual node-based editor for creating complex image processing workflows.
+*   **Pipeline Editor:** Visual node-based editor for creating complex image processing workflows with topological execution, execution cancellation, and robust error handling.
 *   **Batch Processing:** Apply processing pipelines to large sets of images efficiently.
+*   **Configurable API Base URL:** Easily connect frontend to different backend environments.
+*   **Refined Keyboard Shortcuts:** Keyboard input behavior improved to avoid input interference.
 *   **Plugin System:** Extensible Python-based architecture. Includes standard library plugins:
     *   Brightness/Contrast/Exposure/Saturation/Temperature
     *   Shadows/Highlights, Denoise, Sharpen, Unsharp Mask
@@ -88,5 +90,4 @@ Recent updates include hardening against:
 *   CORS configuration for strict origin control.
 
 ## ⚠️ Known Issues
-*   **Desktop Configuration:** The current `apps/desktop/src-tauri/tauri.conf.json` is configured to use `npm` instead of `pnpm`, which contradicts project standards.
-*   **Desktop Startup:** The `apps/desktop` directory is currently missing a `package.json`, which may prevent the documented `pnpm tauri dev` command from functioning unless dependencies are globally installed.
+*   **Leftover Print Statements:** There are residual `print()` statements in backend production code (`apps/backend/app/core/pipeline.py`, `apps/backend/app/plugins/manager.py`, `apps/backend/app/api/images.py`, `apps/backend/app/api/batch.py`) that should be removed and/or replaced with proper logging.
