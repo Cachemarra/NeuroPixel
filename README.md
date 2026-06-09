@@ -8,7 +8,7 @@ LumaGraph allows Computer Vision Engineers to visualize, process, and compare hi
 
 *   **Analysis Workspace:** Single image analysis with real-time histograms, statistics (Mean, Std Dev, Entropy), and pixel inspection.
 *   **Comparison Engine:** Compare two images side-by-side or using overlay modes, with automatic calculation of SSIM, PSNR, and MSE metrics.
-*   **Pipeline Editor:** Visual node-based editor for creating complex image processing workflows.
+*   **Pipeline Editor:** Visual node-based editor for creating complex image processing workflows with topological execution and cancellation support.
 *   **Batch Processing:** Apply processing pipelines to large sets of images efficiently.
 *   **Plugin System:** Extensible Python-based architecture. Includes standard library plugins:
     *   Brightness/Contrast/Exposure/Saturation/Temperature
@@ -16,6 +16,7 @@ LumaGraph allows Computer Vision Engineers to visualize, process, and compare hi
     *   Canny Edge Detection, Laplacian, Gaussian Blur
     *   Morphology operations, Thresholding (Otsu), RGB to Grayscale
     *   Geometry (Rotate, Flip, Crop, Resize)
+*   **Configurable Environment:** Support for dynamic API Base URL configurations.
 
 ## Screenshots
 
@@ -90,3 +91,4 @@ Recent updates include hardening against:
 ## ⚠️ Known Issues
 *   **Desktop Configuration:** The current `apps/desktop/src-tauri/tauri.conf.json` is configured to use `npm` instead of `pnpm`, which contradicts project standards.
 *   **Desktop Startup:** The `apps/desktop` directory is currently missing a `package.json`, which may prevent the documented `pnpm tauri dev` command from functioning unless dependencies are globally installed.
+*   **Leftover Print Statement:** A leftover `print(f"Pipeline error: {error_msg}")` statement exists in `apps/backend/app/core/pipeline.py` at line 92.
